@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 21st Birthday, Shaira 🦋</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fffaf5;
+      --bg-peach: #ffe6d5;
+      --bg-blush: #ffd1df;
+      --gold: #d49a35;
+      --gold-dark: #a87114;
+      --rose: #df4e78;
+      --rose-soft: #fff0f5;
+      --text-dark: #2a1f23;
+      --text-muted: #69555c;
+      --card-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(170deg, var(--bg-cream) 0%, var(--bg-peach) 45%, var(--bg-blush) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 70px;
+    }
+
+    #sky-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Reveal Animation on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Card Base */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 28px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 16px 38px rgba(223, 78, 120, 0.1);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      border-color: rgba(212, 154, 53, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #fff1d6, #ffe0ea);
+      color: var(--gold-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 6px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 154, 53, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .hero-butterfly {
+      font-size: 50px;
+      display: inline-block;
+      animation: flutter 2.6s ease-in-out infinite;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      line-height: 1.1;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .celebrate-btn {
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      color: #fff;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(223, 78, 120, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .celebrate-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .section-desc {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    /* Interactive 21st Cake */
+    .cake-stage {
+      background: linear-gradient(145deg, #fff9f0, #fff0f5);
+      border-radius: 22px;
+      padding: 24px 16px;
+      text-align: center;
+      border: 1.5px solid rgba(212, 154, 53, 0.3);
+    }
+
+    .candle-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 12px;
+      height: 75px;
+    }
+
+    .candle {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flame {
+      width: 14px;
+      height: 22px;
+      background: radial-gradient(circle at 50% 80%, #fff7b2, #ffae00 60%, #ff5100);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 16px #ffae00, 0 0 28px #ff7b00;
+      animation: flicker 0.9s infinite alternate;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: scale(0.2) translateY(-10px);
+    }
+
+    .num-21 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      line-height: 1;
+      text-shadow: 0 2px 6px rgba(212, 154, 53, 0.25);
+    }
+
+    .cake-emoji {
+      font-size: 56px;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .wish-status {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--rose);
+      margin-bottom: 14px;
+      min-height: 20px;
+    }
+
+    .blow-btn {
+      background: #fff;
+      color: var(--gold-dark);
+      border: 1.5px solid var(--gold);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .blow-btn:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    /* Love & Commitment Letter */
+    .letter-paper {
+      background: #fffdf9;
+      border: 1px solid #f0dfd1;
+      border-radius: 20px;
+      padding: 22px 18px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #3a2d32;
+      position: relative;
+    }
+
+    .letter-paper p {
+      margin-bottom: 14px;
+    }
+
+    .letter-paper p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--rose);
+      text-align: center;
+      padding: 12px 10px;
+      border-top: 1px dashed #edd3dc;
+      border-bottom: 1px dashed #edd3dc;
+      margin: 14px 0;
+    }
+
+    /* Interactive Flip Compliment Cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 145px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-front {
+      background: linear-gradient(135deg, #fff6eb, #ffebf1);
+      border: 1.5px solid #f5d3df;
+    }
+
+    .flip-front span {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .flip-front strong {
+      font-size: 13px;
+      color: var(--text-dark);
+    }
+
+    .flip-front small {
+      font-size: 11px;
+      color: var(--rose);
+      margin-top: 4px;
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, var(--rose), #c93b65);
+      color: #fff;
+      transform: rotateY(180deg);
+      font-size: 12.5px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    /* Photo Polaroid Gallery */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 16px 10px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+      border: 1px solid #f3e4e8;
+      text-align: center;
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:nth-child(odd) {
+      transform: rotate(-1.5deg);
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(1.5deg);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #fff3f6;
+      display: block;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fff5eb, #ffe6ee);
+      border: 1.5px dashed #e2b4c2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .polaroid-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 8px;
+      color: var(--text-dark);
+    }
+
+    /* Open When Buttons */
+    .mood-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mood-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid #f5dce4;
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .mood-btn:hover, .mood-btn.active {
+      border-color: var(--rose);
+      background: #fff5f8;
+      transform: translateY(-2px);
+    }
+
+    .mood-left {
+      display: flex;
